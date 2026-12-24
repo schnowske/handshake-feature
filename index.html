@@ -15,11 +15,11 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { font: 400 14.7px/20px "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; display: flex; overflow: hidden; }
+body { font: 430 14.7px/20px "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; display: flex; overflow: hidden; }
 button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: 575; }
-p { font-weight: 400; }
+p { font-weight: 430; }
 ul { list-style: none; }
 svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; }
 :focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
@@ -32,6 +32,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .mark svg { width: 17px; height: 17px; stroke-width: 2.6; }
 .nav { display: flex; align-items: center; gap: 9px; height: 32px; width: 100%; padding: 0 9px; border-radius: 8px; flex: none; }
 .nav:hover { background: var(--hover); }
+.nav { letter-spacing: -.012em; }
 .nav.on { background: var(--active); font-weight: 575; }
 .rail hr { width: calc(100% - 16px); border: 0; border-top: 1px solid var(--line); margin: 16px 8px 15px; flex: none; }
 .pill-beta { background: var(--active); border-radius: 12px; font-size: 12.3px; padding: 2px 8px; margin-left: -1px; }
@@ -42,8 +43,8 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 /* ---------- Page header, search and shortcuts ---------- */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .top { height: 56px; flex: none; background: var(--rail); border-bottom: 1px solid #dfdfe0; display: flex; align-items: center; padding: 0 28px 0 20px; gap: 20px; }
-.top h1 { font-size: 16.4px; }
-.tab { height: 56px; border-bottom: 2px solid transparent; color: var(--muted); }
+.top h1 { font-size: 16.2px; letter-spacing: -.02em; }
+.tab { letter-spacing: -.012em; height: 56px; border-bottom: 2px solid transparent; color: var(--muted); }
 .tab.on { border-color: var(--ink); color: var(--ink); font-weight: 575; }
 .right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .proto { font-size: 12.5px; line-height: 18px; border: 1px dashed #8b8b8b; border-radius: 14px; padding: 3px 11px; display: flex; gap: 8px; white-space: nowrap; background: #fff; }
@@ -53,8 +54,9 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .bell i { position: absolute; top: -9px; right: -11px; background: var(--red); color: #fff; font: 600 10px/16px "Schibsted Grotesk", sans-serif; border-radius: 8px; padding: 0 5px; }
 .avatar { width: 25px; height: 25px; border-radius: 50%; background: #034c51; color: #fff; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; }
 .searchrow { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 15px 0 24px; border-bottom: 1px solid var(--line); }
-.search { width: 346px; min-width: 150px; height: 40px; border-radius: 8px; border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #ccf687, #29e1db) border-box; display: flex; align-items: center; gap: 9px; padding: 0 15px; }
-.search input { border: 0; outline: 0; width: 100%; background: none; font-size: 13.4px; }
+.search { width: 346px; min-width: 150px; height: 40px; border-radius: 8px; border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #ccf687, #29e1db) border-box; display: flex; align-items: center; gap: 7px; padding: 0 15px 0 16px; }
+.search svg { width: 16px; height: 16px; color: var(--muted); stroke-width: 1.6; }
+.search input { border: 0; outline: 0; width: 100%; background: none; font-size: 13.6px; font-weight: 440; letter-spacing: -.017em; padding: 0; }
 .search:focus-within { box-shadow: 0 0 0 2px #29e1db55; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .btn { height: 40px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 575; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
@@ -62,21 +64,22 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .btn.dark { background: var(--dark); border-color: var(--dark); color: #fff; padding: 0 19px; }
 .btn.dark:hover { background: #17363a; }
 .btn svg { width: 16px; height: 16px; }
-.searchrow .btn { font-size: 14.4px; gap: 8px; }
+.searchrow .btn { font-size: 14.4px; gap: 6px; letter-spacing: -.005em; }
+.searchrow .btn[data-menu] { padding-right: 10px; }
 .btn svg, .sort svg, .acts svg, .banner svg, .more svg { stroke-width: 1.45; }
 .btn.set { border-color: var(--dark); }
 .btn b { font-weight: 600; font-size: 12px; background: var(--dark); color: #fff; border-radius: 9px; padding: 0 6px; line-height: 18px; margin-left: -5px; }
 .push { margin-left: auto; height: 36px; padding: 0 8px; }
 .shortcuts { height: 49px; flex: none; background: var(--rail); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; color: var(--muted); }
 .shortcuts > span { font-size: 13px; }
-.chip { height: 32px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0 12px; white-space: nowrap; color: var(--muted); }
+.chip { font-weight: 540; font-size: 14.6px; height: 32px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0 12px; white-space: nowrap; color: var(--muted); }
 .chip:hover { background: var(--hover); }
 .chip[aria-pressed=true] { background: var(--dark); border-color: var(--dark); color: #fff; }
 
 /* ---------- Results list ---------- */
 .split { flex: 1; min-height: 0; display: flex; }
 .results { width: 428px; flex: none; border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
-.rhead { height: 52px; flex: none; display: flex; align-items: center; padding: 0 19px 0 16px; border-bottom: 1px solid var(--line); }
+.rhead { letter-spacing: -.018em; height: 52px; flex: none; display: flex; align-items: center; padding: 0 19px 0 16px; border-bottom: 1px solid var(--line); }
 .rhead > span:first-child { font-size: 13px; color: var(--muted); margin-right: auto; }
 .sort { margin-left: 8px; height: 22px; border: 1px solid var(--line); border-radius: 8px; min-width: 149px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; }
 .sort svg { width: 16px; height: 16px; }
@@ -97,7 +100,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .tag { height: 28px; line-height: 28px; background: var(--active); border-radius: 7px; padding: 0 8px; font-size: 13px; }
 .where { font-size: 12px; color: var(--muted); margin-top: 8px; }
 .where em { font-style: normal; color: var(--green); }
-.acts { display: flex; gap: 14px; position: absolute; top: 22px; right: 20px; z-index: 1; }
+.acts { display: flex; gap: 14px; position: absolute; top: 23px; right: 23px; z-index: 1; }
 .acts button.saved svg { fill: currentColor; }
 
 /* ---------- NEW: match score ---------- */
@@ -121,7 +124,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .req { display: flex; gap: 11px; padding: 10px 0; border-bottom: 1px solid #efefef; align-items: flex-start; }
 .req:last-child { border: 0; }
 .req > svg { margin-top: 1px; }
-.req .ok { color: var(--green); } .req .no { color: #8a8a8a; }
+.req .ok { color: var(--ink); } .req .no { color: #8a8a8a; }
 .req div { flex: 1; min-width: 0; }
 .req div b { font-weight: 575; }
 .req div span { color: var(--muted); font-size: 12.5px; margin-left: 6px; }
@@ -139,11 +142,12 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .emp .logo { width: 56px; height: 56px; border-radius: 8px; }
 .emp .logo svg { width: 32px; height: 32px; }
 .emp b { font-weight: 575; font-size: 18.4px; line-height: 24px; display: block; }
-.job h2.title { font-size: 31px; line-height: 40px; margin-top: 11px; }
+.job h2.title { letter-spacing: 0; font-size: 31px; line-height: 40px; margin-top: 11px; }
 .posted { font-size: 13.4px; color: var(--body); margin-top: 17px; }
+.cta .btn, .float .btn { letter-spacing: -.015em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px; align-items: center; }
 .job hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
-.job h2 { font-size: 18.6px; line-height: 24px; }
+.job h2 { font-size: 18.6px; line-height: 24px; letter-spacing: .014em; font-weight: 590; }
 .glance { margin-top: 24px; display: grid; gap: 18px; }
 .glance li { display: flex; gap: 14px; font-size: 15.6px; line-height: 22px; font-weight: 575; }
 .glance svg { width: 22px; height: 22px; stroke-width: 1.5; }
@@ -154,15 +158,16 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .desc ul { list-style: disc; padding-left: 20px; }
 .ulink { color: var(--link); text-decoration: underline; text-underline-offset: 2px; display: inline; }
 .tlink { color: var(--link); font-weight: 575; }
-.more { font-weight: 575; font-size: 13.8px; display: flex; align-items: center; gap: 6px; margin-top: -4px; }
+.more { font-weight: 590; font-size: 13.2px; letter-spacing: -.012em; display: flex; align-items: center; gap: 6px; margin-top: -4px; }
 .more svg { width: 15px; height: 15px; } .more[aria-expanded=true] svg { transform: rotate(180deg); }
 .job hr.tall { margin-top: 62px; }
-.looking { font-size: 13.7px; margin-top: 22px; }
-.looking p + p { margin-top: 0; }
+.looking { font-size: 13.7px; letter-spacing: -.004em; margin-top: 22px; }
+.looking p { font-weight: 480; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0 23px; }
 .qual { height: 28px; display: inline-flex; align-items: center; gap: 5px; background: #f5f5f5; color: var(--muted); border-radius: 7px; padding: 0 8px 0 5px; font-size: 13px; }
 .qual svg { width: 18px; height: 18px; stroke-width: 1.4; }
-.qual.ok { color: var(--ink); background: var(--active); } .qual.ok svg { color: var(--green); stroke-width: 2.2; }
+.looking .qual { gap: 6px; padding: 0 5px; line-height: 16px; } .looking .qual span { position: relative; top: -2px; }
+.qual.ok { color: var(--ink); font-weight: 470; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .viewall { color: #003bcc; font-size: 16.4px; font-weight: 575; display: flex; align-items: center; gap: 12px; padding-right: 3px; }
 .viewall u { text-underline-offset: 4px; } .viewall svg { color: var(--ink); }
@@ -528,7 +533,6 @@ const ICONS = {
   "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"4\"/><path d=\"M8 2.500V5M16 2.500V5M7 9h10\"/>",
   "check": "<path d=\"M20 6 9 17l-5-5\" />",
   "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
-  "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />",
   "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />",
   "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />",
   "construction": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /> <path d=\"M17 14v7\" /> <path d=\"M7 14v7\" /> <path d=\"M17 3v3\" /> <path d=\"M7 3v3\" /> <path d=\"M10 14 2.3 6.3\" /> <path d=\"m14 6 7.7 7.7\" /> <path d=\"m8 6 8 8\" />",
@@ -562,10 +566,11 @@ const ICONS = {
   "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />",
   "building": "<path d=\"M3 21V8.500L12 3v18M3 21h18V10h-9M6.500 11h2M6.500 14.500h2M6.500 18h2\"/>",
   "ladder": "<path d=\"M9 1.500 3 22.500M20.500 1.500l-6 21M7.700 6h11.500M6 12h11.500M4.300 18h11.500\"/>",
-  "search-sparkle": "<path d=\"M13.500 3.600a8 8 0 1 0 4.900 7.400M16 17l5.500 5.500\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M18.5 0.7000000000000002Q19.336 3.664 22.3 4.5Q19.336 5.336 18.5 8.3Q17.664 5.336 14.7 4.5Q17.664 3.664 18.5 0.7000000000000002Z\"/>",
+  "search-sparkle": "<path d=\"M13.500 3.600a8 8 0 1 0 4.900 7.400M16 17l5.500 5.500\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M18.3 0.09999999999999964Q19.29 3.6099999999999994 22.8 4.6Q19.29 5.59 18.3 9.1Q17.310000000000002 5.59 13.8 4.6Q17.310000000000002 3.6099999999999994 18.3 0.09999999999999964Z\"/>",
   "document": "<rect x=\"4.500\" y=\"2\" width=\"15\" height=\"20\" rx=\"1.500\"/><path d=\"M7.500 6h9M7.500 9.500h9M7.500 13h4\"/>",
   "file-sparkle": "<path d=\"M11.500 22H5.500A1.500 1.500 0 0 1 4 20.500v-17A1.500 1.500 0 0 1 5.500 2H14l5 5v6.500M7.500 11h8M7.500 14.500h8M7.500 18h4\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M18 15Q18.88 18.12 22 19Q18.88 19.88 18 23Q17.12 19.88 14 19Q17.12 18.12 18 15Z\"/>",
-  "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M5 19 19 5\"/>",
+  "check-badge": "<circle cx=\"12\" cy=\"12\" r=\"11.500\" fill=\"currentColor\" stroke=\"none\"/><path stroke=\"#fff\" stroke-width=\"1.700\" d=\"m6.300 12.200 3.900 3.800 7.200-7.700\"/>",
+  "ban": "<circle cx=\"12\" cy=\"12\" r=\"10.800\"/><path d=\"M4.400 19.600 19.600 4.400\"/>",
 };
 const $ = id => document.getElementById(id);
 const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -615,7 +620,7 @@ function renderMatch(job) {
   const s = score(job), len = 2 * Math.PI * 20;
   const row = r => {
     const sk = SKILLS[r.id], mine = state.added.includes(r.id), kind = r.kind === "must" ? "Required" : "Preferred";
-    if (r.met) return `<li class="req">${icon("circle-check", "ok")}<div><b>${sk.name}</b><span>${kind}</span><p>${mine ? "Added by you just now" : STUDENT.resume[r.id]}</p></div>${mine ? `<button class="btn add" data-remove="${r.id}">Undo</button>` : ""}</li>`;
+    if (r.met) return `<li class="req">${icon("check-badge", "ok")}<div><b>${sk.name}</b><span>${kind}</span><p>${mine ? "Added by you just now" : STUDENT.resume[r.id]}</p></div>${mine ? `<button class="btn add" data-remove="${r.id}">Undo</button>` : ""}</li>`;
     return `<li class="req">${icon("circle-dashed", "no")}<div><b>${sk.name}</b><span>${kind}</span><p>${sk.hint}</p></div>${sk.fixed ? "" : `<button class="btn add" data-add="${r.id}" aria-label="I have ${sk.name}, adds ${gainFrom(job, r.id, hasSkill)} points">I have this <i>+${gainFrom(job, r.id, hasSkill)}</i></button>`}</li>`;
   };
   // Biggest gains first, so the most useful fix is at the top.
@@ -655,13 +660,13 @@ function renderDescription(job) {
 const yearFits = job => job.years.includes(STUDENT.year);
 const majorFits = job => !job.majors.length || job.majors.includes(STUDENT.major);
 function renderQualifications(job) {
-  const chip = (name, ok) => `<span class="qual ${ok ? "ok" : ""}">${icon(ok ? "check" : "ban")}${name}</span>`;
+  const chip = (name, ok) => `<span class="qual ${ok ? "ok" : ""}">${icon(ok ? "check-badge" : "ban")}<span>${name}</span></span>`;
   // One match is enough for a group, so the other options only show when nothing fits.
-  const chips = (wanted, mine) => wanted.includes(mine) ? chip(mine, true) : wanted.map(w => chip(w, false)).join("");
+  const chips = (wanted, mine, unit = "") => wanted.includes(mine) ? chip(mine + unit, true) : wanted.map(w => chip(w + unit, false)).join("");
   const fits = [yearFits(job), ...(job.majors.length ? [majorFits(job)] : [])];
   const text = fits.every(Boolean) ? "You match all qualifications." : fits.some(Boolean) ? "You match some qualifications." : "You do not match any qualifications.";
   return `<h2>What they're looking for</h2><div class="looking"><p>${text}</p>
-    <div class="chips">${chips(job.years, STUDENT.year)}${chips(job.majors, STUDENT.major)}</div>
+    <div class="chips">${chips(job.years, STUDENT.year)}${chips(job.majors, STUDENT.major, " major")}</div>
     <p>Matching is based on your profile.<br><button class="tlink" data-stub="Editing the profile">Update profile.</button></p></div>`;
 }
 
@@ -797,7 +802,7 @@ function openTailor(btn) {
     <p class="lab">Selected job</p>
     <div class="picked">${logo(job)}<div><b>${job.co}</b><b>${job.title}</b>${job.pay} · ${job.emp === "Full-Time" ? "Full-time" : "Part-time"}</div></div>
     <p class="lab">From your ${s.percent}% match</p>
-    <div class="carry">${toAdd.length ? line("circle-check", "ok", "Add to your resume", `${names(toAdd)}. You said you have ${toAdd.length === 1 ? "this" : "these"}, so show where you used ${toAdd.length === 1 ? "it" : "them"}.`) : ""}${missing.length ? line("circle-dashed", "no", "Still missing", `${names(missing)}. Leave out anything you haven't used.`) : ""}${toAdd.length || missing.length ? "" : line("circle-check", "ok", "Nothing to add", "Your resume already covers every skill you can add.")}</div>
+    <div class="carry">${toAdd.length ? line("check-badge", "ok", "Add to your resume", `${names(toAdd)}. You said you have ${toAdd.length === 1 ? "this" : "these"}, so show where you used ${toAdd.length === 1 ? "it" : "them"}.`) : ""}${missing.length ? line("circle-dashed", "no", "Still missing", `${names(missing)}. Leave out anything you haven't used.`) : ""}${toAdd.length || missing.length ? "" : line("check-badge", "ok", "Nothing to add", "Your resume already covers every skill you can add.")}</div>
     <button class="btn dark wide" id="startTailor">Tailor my resume</button>`;
   $("tailor").hidden = $("shade").hidden = false;
   $("closeTailor").focus();

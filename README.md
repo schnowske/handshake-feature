@@ -62,4 +62,4 @@ I used a weighted score instead of machine learning because a student can see ex
 
 ## Credits
 
-Font: Schibsted Grotesk (SIL Open Font License). Icons: Lucide (ISC License), plus a few drawn for this page.
+Font: Schibsted Grotesk (SIL Open Font License). Handshake uses Noi Grotesk, a commercial font I don't have a license for, so I picked a close open-source match and adjusted its spacing and weight. Icons: Lucide (ISC License), plus a few drawn for this page.
