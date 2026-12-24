@@ -1,1 +1,52 @@
-# handshake-feature
+# Match score for student job search
+
+A working prototype of one feature I'd like on the student side of Handshake: a match percentage on every job, with the reasons behind it and ways to raise it.
+
+This is a student project with made-up data. It isn't an official Handshake product and it doesn't connect to Handshake.
+
+**Live link:** TODO
+
+## What it does
+
+- Shows a match % on every job card and job page
+- Adds a "Best match" sort and a match score filter
+- Explains each score: what the resume covers, what's missing, and how many points each missing skill is worth
+- Updates every score and re-sorts the list when the student says "I have this"
+
+**Try it:** open Data Analyst Intern (Tamarack Outfitters), click "See why and raise it", then click "I have this" next to SQL.
+
+## How to run it
+
+Open `index.html` in a browser. There's nothing to install or build.
+
+## How the score works
+
+Required skills are worth 3 points and preferred skills are worth 1. The score is points earned divided by points possible. It measures overlap with the listing, not the chance of being hired.
+
+## AI tools and my rules for working with an agent
+
+I used Claude to check whether the feature already existed, build the page from my idea and sketch, and test it.
+
+My rules: TODO
+
+## One AI output I kept, changed or threw out
+
+TODO
+
+## One choice in the code
+
+The scoring lives in its own small functions (`scoreJob` and `gainFrom`) that know nothing about the page. The job cards, sorting, filter and tips all call the same functions, so they can't disagree. The "+19" on a button is found by re-running the real score with that skill added.
+
+I used a weighted score instead of machine learning because a student can see exactly where the number comes from. A model that predicts hiring would also need outcome data I don't have.
+
+## Assumptions
+
+- Skills have already been pulled out of the resume and the listings. Here they're typed in by hand.
+- Required skills matter three times as much as preferred ones. That's a starting guess, not a tested value.
+- Students answer "I have this" honestly. A real version should ask where they used the skill.
+- Matching compares skill names only. It doesn't judge how strong someone is at each one.
+- Other parts of the page, such as Apply and Tailor resume, are shown for context and don't work here.
+
+## Credits
+
+Font: Schibsted Grotesk (SIL Open Font License). Icons: Lucide (ISC License).
