@@ -18,11 +18,12 @@ html, body { height: 100%; margin: 0; }
 body { font: 400 14.7px/20px "Schibsted Grotesk", system-ui, sans-serif; color: var(--ink); background: #fff; display: flex; overflow: hidden; }
 button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
-h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: 550; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; font-weight: 575; }
 p { font-weight: 400; }
 ul { list-style: none; }
 svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; }
 :focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
+.list, .detail, .secs { scrollbar-width: thin; scrollbar-color: #8b8b8b #fbfbfb; }
 [hidden] { display: none !important; }
 
 /* ---------- Left navigation ---------- */
@@ -31,7 +32,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .mark svg { width: 17px; height: 17px; stroke-width: 2.6; }
 .nav { display: flex; align-items: center; gap: 9px; height: 32px; width: 100%; padding: 0 9px; border-radius: 8px; flex: none; }
 .nav:hover { background: var(--hover); }
-.nav.on { background: var(--active); font-weight: 550; }
+.nav.on { background: var(--active); font-weight: 575; }
 .rail hr { width: calc(100% - 16px); border: 0; border-top: 1px solid var(--line); margin: 16px 8px 15px; flex: none; }
 .pill-beta { background: var(--active); border-radius: 12px; font-size: 12.3px; padding: 2px 8px; margin-left: -1px; }
 .count { background: var(--red); color: #fff; font-weight: 600; font-size: 11.5px; border-radius: 12px; padding: 2px 8px; }
@@ -43,7 +44,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .top { height: 56px; flex: none; background: var(--rail); border-bottom: 1px solid #dfdfe0; display: flex; align-items: center; padding: 0 28px 0 20px; gap: 20px; }
 .top h1 { font-size: 16.4px; }
 .tab { height: 56px; border-bottom: 2px solid transparent; color: var(--muted); }
-.tab.on { border-color: var(--ink); color: var(--ink); font-weight: 550; }
+.tab.on { border-color: var(--ink); color: var(--ink); font-weight: 575; }
 .right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .proto { font-size: 12.5px; line-height: 18px; border: 1px dashed #8b8b8b; border-radius: 14px; padding: 3px 11px; display: flex; gap: 8px; white-space: nowrap; background: #fff; }
 .proto button { text-decoration: underline; }
@@ -56,12 +57,13 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .search input { border: 0; outline: 0; width: 100%; background: none; font-size: 13.4px; }
 .search:focus-within { box-shadow: 0 0 0 2px #29e1db55; }
 .search input::placeholder { color: var(--muted); opacity: 1; }
-.btn { height: 40px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 550; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
+.btn { height: 40px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 575; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; white-space: nowrap; }
 .btn:hover { background: var(--hover); }
 .btn.dark { background: var(--dark); border-color: var(--dark); color: #fff; padding: 0 19px; }
 .btn.dark:hover { background: #17363a; }
 .btn svg { width: 16px; height: 16px; }
 .searchrow .btn { font-size: 14.4px; gap: 8px; }
+.btn svg, .sort svg, .acts svg, .banner svg, .more svg { stroke-width: 1.45; }
 .btn.set { border-color: var(--dark); }
 .btn b { font-weight: 600; font-size: 12px; background: var(--dark); color: #fff; border-radius: 9px; padding: 0 6px; line-height: 18px; margin-left: -5px; }
 .push { margin-left: auto; height: 36px; padding: 0 8px; }
@@ -78,7 +80,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .rhead > span:first-child { font-size: 13px; color: var(--muted); margin-right: auto; }
 .sort { margin-left: 8px; height: 22px; border: 1px solid var(--line); border-radius: 8px; min-width: 149px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; }
 .sort svg { width: 16px; height: 16px; }
-.banner { background: var(--blue-soft); padding: 9px 27px 10px 20px; font-size: 15px; line-height: 24px; font-weight: 550; display: flex; align-items: center; justify-content: space-between; flex: none; }
+.banner { background: var(--blue-soft); padding: 9px 27px 10px 20px; font-size: 15px; line-height: 24px; font-weight: 575; display: flex; align-items: center; justify-content: space-between; flex: none; }
 .list { overflow-y: auto; flex: 1; scrollbar-gutter: stable; }
 .card { position: relative; display: flex; gap: 16px; padding: 16px 16px 16px 16px; border-bottom: 1px solid var(--line); }
 .card:hover { background: #fafafa; }
@@ -87,9 +89,9 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .logo svg { width: 24px; height: 24px; }
 .info { flex: 1; min-width: 0; }
 .info h3 { font-size: 15.3px; padding-right: 76px; }
-.info h3 button { font-weight: 550; }
+.info h3 button { font-weight: 575; }
 .info h3 button::after { content: ""; position: absolute; inset: 0; }
-.co { font-weight: 550; font-size: 14px; }
+.co { font-weight: 575; font-size: 14px; }
 .meta { font-size: 13.4px; margin-top: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
 .tag { height: 28px; line-height: 28px; background: var(--active); border-radius: 7px; padding: 0 8px; font-size: 13px; }
@@ -111,7 +113,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .ring .bg { stroke: var(--active); } .ring .fg { stroke: var(--dark); stroke-linecap: round; transition: stroke-dashoffset .5s; }
 .mbar strong { display: block; font-size: 17px; line-height: 24px; font-weight: 600; }
 .mbar small { font-size: 13.4px; color: var(--muted); display: block; }
-.mbar .see { margin-left: auto; font-weight: 550; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.mbar .see { margin-left: auto; font-weight: 575; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .mbar[aria-expanded=true] .see svg { transform: rotate(180deg); }
 .mbody { border-top: 1px solid var(--line); padding: 18px 16px 16px; }
 .mbody h3 { font-size: 15.3px; margin-bottom: 4px; }
@@ -121,7 +123,7 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .req > svg { margin-top: 1px; }
 .req .ok { color: var(--green); } .req .no { color: #8a8a8a; }
 .req div { flex: 1; min-width: 0; }
-.req div b { font-weight: 550; }
+.req div b { font-weight: 575; }
 .req div span { color: var(--muted); font-size: 12.5px; margin-left: 6px; }
 .req div p { color: var(--muted); font-size: 13.4px; line-height: 19px; }
 .req .add { height: 32px; font-size: 13.4px; gap: 7px; padding: 0 11px; }
@@ -132,24 +134,61 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 
 /* ---------- Job detail ---------- */
 .detail { flex: 1; min-width: 0; overflow-y: auto; scrollbar-gutter: stable; }
-.job { max-width: 656px; margin: 0 auto; padding: 36px 24px 64px; }
+.job { max-width: 656px; margin: 0 auto; padding: 36px 24px 84px; }
 .emp { display: flex; gap: 20px; align-items: center; height: 56px; }
 .emp .logo { width: 56px; height: 56px; border-radius: 8px; }
 .emp .logo svg { width: 32px; height: 32px; }
-.emp b { font-weight: 550; font-size: 18.4px; line-height: 24px; display: block; }
+.emp b { font-weight: 575; font-size: 18.4px; line-height: 24px; display: block; }
 .job h2.title { font-size: 31px; line-height: 40px; margin-top: 11px; }
 .posted { font-size: 13.4px; color: var(--body); margin-top: 17px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 17px; align-items: center; }
 .job hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 .job h2 { font-size: 18.6px; line-height: 24px; }
 .glance { margin-top: 24px; display: grid; gap: 18px; }
-.glance li { display: flex; gap: 14px; font-size: 15.6px; line-height: 22px; font-weight: 550; }
+.glance li { display: flex; gap: 14px; font-size: 15.6px; line-height: 22px; font-weight: 575; }
 .glance svg { width: 22px; height: 22px; stroke-width: 1.5; }
 .glance u { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .glance small { display: block; font-weight: 400; font-size: 13.4px; line-height: 23px; }
-.desc { font-size: 13.6px; color: var(--body); margin-top: 20px; display: grid; gap: 10px; }
+.desc { font-size: 13.5px; color: var(--body); margin-top: 24px; display: grid; gap: 9px; justify-items: start; }
+.desc b { font-weight: 600; }
 .desc ul { list-style: disc; padding-left: 20px; }
-.desc h3 { font-size: 13.6px; font-weight: 600; margin-top: 4px; }
+.ulink { color: var(--link); text-decoration: underline; text-underline-offset: 2px; display: inline; }
+.tlink { color: var(--link); font-weight: 575; }
+.more { font-weight: 575; font-size: 13.8px; display: flex; align-items: center; gap: 6px; margin-top: -4px; }
+.more svg { width: 15px; height: 15px; } .more[aria-expanded=true] svg { transform: rotate(180deg); }
+.job hr.tall { margin-top: 62px; }
+.looking { font-size: 13.7px; margin-top: 22px; }
+.looking p + p { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0 23px; }
+.qual { height: 28px; display: inline-flex; align-items: center; gap: 5px; background: #f5f5f5; color: var(--muted); border-radius: 7px; padding: 0 8px 0 5px; font-size: 13px; }
+.qual svg { width: 18px; height: 18px; stroke-width: 1.4; }
+.qual.ok { color: var(--ink); background: var(--active); } .qual.ok svg { color: var(--green); stroke-width: 2.2; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.viewall { color: #003bcc; font-size: 16.4px; font-weight: 575; display: flex; align-items: center; gap: 12px; padding-right: 3px; }
+.viewall u { text-underline-offset: 4px; } .viewall svg { color: var(--ink); }
+.school { display: flex; gap: 12px; margin-top: 24px; }
+.case { width: 40px; height: 40px; border-radius: 4px; flex: none; background: #f3e6ff; border: 1px solid #e4d2f7; color: #2a1540; display: grid; place-items: center; }
+.case svg { width: 27px; height: 27px; fill: #b36bff; stroke-width: 1; }
+.school .name { font-size: 15.3px; font-weight: 575; line-height: 22px; text-decoration: underline; text-underline-offset: 3px; }
+.school p { font-size: 13.8px; }
+.about { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 14.7px; }
+.about .logo { width: 48px; height: 48px; border-radius: 7px; } .about .logo svg { width: 28px; height: 28px; }
+.about b { display: block; font-weight: 575; font-size: 18.6px; line-height: 24px; }
+.about .btn { margin-left: auto; padding: 0 15px; }
+.facts { margin: 24px 0 32px; } .facts .qual { background: var(--active); color: var(--ink); } .facts svg { color: var(--muted); }
+.blurb { font-size: 13.8px; }
+.learn { color: #003bcc; font-weight: 575; font-size: 13.8px; margin-top: 15px; display: block; }
+.alumhead { padding-top: 20px; }
+.alumni { margin-top: 18px; }
+.alumni li { display: flex; align-items: center; gap: 12px; height: 80.7px; border-bottom: 1px solid var(--line); font-size: 13.8px; font-weight: 575; }
+.alumni li:last-child { border: 0; }
+.alumni small { display: block; font-weight: 400; font-size: 12.4px; line-height: 16px; }
+.alumni .btn { margin-left: auto; padding: 0 15px; }
+.face { width: 40px; height: 40px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.dots { width: 36px; height: 36px; display: grid; place-items: center; margin-left: 4px; }
+.float { position: fixed; right: 15px; bottom: 12px; z-index: 10; display: flex; gap: 12px; }
+.float .save { padding: 0 20px 0 16px; gap: 14px; }
+.flag { background: #fff4d6; border-radius: 8px; padding: 10px 12px; font-size: 13.4px; margin-bottom: 16px; }
 .back { display: none; }
 .empty { padding: 56px 32px; text-align: center; }
 .empty p { color: var(--muted); margin: 6px 0 18px; }
@@ -161,11 +200,11 @@ svg { width: 18px; height: 18px; flex: none; display: block; stroke-width: 1.7; 
 .menu button svg { margin-left: auto; }
 .shade { position: fixed; inset: 0; background: #0000004a; z-index: 20; }
 .drawer { position: fixed; z-index: 21; top: 0; right: 0; bottom: 0; width: 399px; max-width: 100%; background: #fff; display: flex; flex-direction: column; }
-.drawer header { height: 71px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); font-size: 22.7px; font-weight: 550; }
+.drawer header { height: 71px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); font-size: 22.7px; font-weight: 575; }
 .drawer header button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px; }
 .drawer .secs { flex: 1; overflow-y: auto; }
 .drawer fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 14px 20px 16px; }
-.drawer legend { float: left; width: 100%; font-size: 16.2px; font-weight: 550; line-height: 24px; margin-bottom: 12px; }
+.drawer legend { float: left; width: 100%; font-size: 16.2px; font-weight: 575; line-height: 24px; margin-bottom: 12px; }
 .drawer legend + * { clear: both; }
 .drawer label { display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; }
 .drawer label small { color: var(--muted); font-size: 12.7px; margin-left: auto; }
@@ -192,7 +231,7 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
 .pick .file span { line-height: 18px; overflow: hidden; text-overflow: ellipsis; }
 .pick .file small { display: block; font-size: 12.3px; font-weight: 400; color: var(--muted); }
 .picked { display: flex; gap: 12px; background: #f5f5f5; border-radius: 12px; padding: 16px; }
-.picked b { font-weight: 550; display: block; line-height: 23px; }
+.picked b { font-weight: 575; display: block; line-height: 23px; }
 .carry { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; }
 .carry .req p { margin-top: 1px; }
 .wide { width: 100%; height: 48px !important; margin-top: 24px; font-size: 15.6px; }
@@ -207,12 +246,14 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
   .show-detail .results, .show-detail .searchrow, .show-detail .shortcuts { display: none; }
   .show-detail .detail { display: block; }
   .job { padding: 16px 16px 90px; }
-  .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 550; margin-bottom: 16px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-weight: 575; margin-bottom: 16px; }
   .top { padding: 0 12px; gap: 14px; } .top h1, .bell, .avatar { display: none; }
   .searchrow { padding: 0 12px; gap: 8px; } .search { flex: 1; }
   .searchrow [data-menu] { display: none; }
   .shortcuts { padding: 0 12px; }
   .job h2.title { font-size: 25px; line-height: 31px; }
+  .row { flex-wrap: wrap; } .float { left: 16px; right: 16px; } .float .btn { flex: 1; }
+  .float ~ .toast { bottom: 72px; }
   .mbar .see span { display: none; }
   .modal { padding: 18px 16px 20px; } .pick { flex-wrap: wrap; } .pick .file { flex-basis: 100%; }
   .has { grid-template-columns: 1fr; }
@@ -239,7 +280,7 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
     </div>
   </header>
   <div class="searchrow">
-    <label class="search"><span data-icon="search"></span><input id="q" placeholder="Describe a job you want" aria-label="Search jobs" autocomplete="off"></label>
+    <label class="search"><span data-icon="search-sparkle"></span><input id="q" placeholder="Describe a job you want" aria-label="Search jobs" autocomplete="off"></label>
     <button class="btn" data-menu="collection">Lakeshore collections <span data-icon="chevron-down"></span></button>
     <button class="btn" data-menu="place">Location <span data-icon="chevron-down"></span></button>
     <button class="btn" data-menu="type">Job type <span data-icon="chevron-down"></span></button>
@@ -257,6 +298,7 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
   </div>
 </div>
 
+<div class="float" id="float" hidden></div>
 <div class="menu" id="menu" hidden></div>
 <div class="shade" id="shade" hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Filters" hidden></div>
@@ -271,6 +313,8 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
 
 // The student's resume. Each entry is skill -> where it shows up on the resume.
 const STUDENT = {
+  year: "Junior",
+  major: "Statistics",
   resume: {
     python: "Campus bike-share project",
     pandas: "Campus bike-share project",
@@ -321,58 +365,91 @@ const JOBS = [
     pay: "$25/hr", type: "Internship", emp: "Full-Time", dates: ["Jun 7", "Aug 13"], long: "June 7, 2027 – August 13, 2027", mode: "Hybrid", city: "Columbus, OH", ago: "2 days ago", by: "January 22, 2027", isNew: true, coll: true, few: false, noexp: false, visa: false, rank: 3,
     must: ["excel", "stats", "enrolled", "sql"], nice: ["python", "dataviz", "tableau", "presenting"],
     about: "Help our merchandising team understand what sells, where and why across 140 outdoor stores.",
-    work: ["Pull weekly sales data and check it for errors", "Build charts store managers can read in under a minute", "Share one finding with the merchandising team each month"] },
+    work: ["Pull weekly sales data and check it for errors", "Build charts store managers can read in under a minute", "Share one finding with the merchandising team each month"],
+    years: ["Sophomore", "Junior"], majors: [], lead: "Find the story in the sales data", more: "You'll join a team of five analysts and answer real questions from buyers in your first week.",
+    size: "1,000-5,000 employees", hq: "Columbus, OH", blurb: "Tamarack Outfitters sells tents, boots and packs in 140 stores across the Midwest. Our analysts sit next to our buyers, so a good chart on Monday can change what's on the shelf by Friday." },
   { id: 2, co: "Fernwick Athletics", ind: "Sports & Leisure", icon: "trophy", color: "#7a2e1d", title: "Sports Analytics Intern",
     pay: "$22/hr", type: "Internship", emp: "Full-Time", dates: ["May 24", "Aug 20"], long: "May 24, 2027 – August 20, 2027", mode: "Onsite", city: "Milwaukee, WI", ago: "3 days ago", by: "January 29, 2027", isNew: false, coll: true, few: false, noexp: false, visa: true, rank: 1,
     must: ["r", "stats", "dataviz", "quantmajor"], nice: ["regression", "presenting", "python", "pandas", "excel", "writing"],
     about: "Work with coaches and ticketing staff at a minor league club that is building its first analytics group.",
-    work: ["Clean game and attendance data", "Model which promotions bring fans back", "Write short summaries for people who don't work with data"] },
+    work: ["Clean game and attendance data", "Model which promotions bring fans back", "Write short summaries for people who don't work with data"],
+    years: ["Junior", "Senior"], majors: ["Statistics", "Mathematics", "Data Science"], lead: "Help a small club make smarter calls", more: "You'll be the first analytics intern here, so the reports you build will shape how the club works next season.",
+    size: "50-100 employees", hq: "Milwaukee, WI", blurb: "Fernwick Athletics runs a minor league club and a community sports center. We're a small staff that wears a lot of hats, and we're just starting to use data to plan games, promotions and training." },
   { id: 3, co: "Harborlight Credit Union", ind: "Banking", icon: "landmark", color: "#1b3f7a", title: "Risk Analytics Intern",
     pay: "$27/hr", type: "Internship", emp: "Full-Time", dates: ["Jun 1", "Aug 14"], long: "June 1, 2027 – August 14, 2027", mode: "Onsite", city: "Grand Rapids, MI", ago: "5 days ago", by: "February 5, 2027", isNew: false, coll: false, few: true, noexp: false, visa: false, rank: 4,
     must: ["stats", "quantmajor", "sql", "regression"], nice: ["excel", "r", "presenting"],
     about: "Join a four-person team that tracks how member loans perform over time.",
-    work: ["Keep monthly loan reports up to date", "Test how changes in rates affect repayments", "Document your methods so others can repeat them"] },
+    work: ["Keep monthly loan reports up to date", "Test how changes in rates affect repayments", "Document your methods so others can repeat them"],
+    years: ["Junior"], majors: ["Statistics", "Economics", "Mathematics"], lead: "Learn how lending decisions get made", more: "You'll work with real loan data, with names removed, and see your analysis used in monthly reviews.",
+    size: "250-1,000 employees", hq: "Grand Rapids, MI", blurb: "Harborlight Credit Union is owned by its 90,000 members. We keep our risk team small and careful, and interns get time with everyone on it." },
   { id: 4, co: "Lakeshore University", ind: "Higher Education", icon: "graduation-cap", color: "#4a2c77", title: "Statistics Grader, Winter Term",
     pay: "$17/hr", type: "On Campus", emp: "Part-Time", dates: ["Jan 11", "Apr 23"], long: "January 11, 2027 – April 23, 2027", mode: "Onsite", city: "Lakeshore, MI", ago: "1 day ago", by: "January 6, 2027", isNew: true, coll: true, few: true, noexp: true, visa: true, study: true, rank: 6,
     must: ["stats", "enrolled", "r"], nice: ["writing", "regression", "presenting"],
     about: "Grade weekly homework for the introductory statistics course and help students learn from their mistakes.",
-    work: ["Grade about 40 assignments a week with a shared rubric", "Flag questions many students missed", "Hold one review session before the final"] },
+    work: ["Grade about 40 assignments a week with a shared rubric", "Flag questions many students missed", "Hold one review session before the final"],
+    years: ["Sophomore", "Junior", "Senior"], majors: [], lead: "Get better at statistics by teaching it", more: "You'll work directly with the course instructor and set your own grading hours each week.",
+    size: "5,000-10,000 employees", hq: "Lakeshore, MI", blurb: "Lakeshore University is a public university with 21,000 students. The Statistics Department hires student graders and tutors every term." },
   { id: 5, co: "Quillfern Software", ind: "Internet & Software", icon: "feather", color: "#0d5c3f", title: "Software Engineering Intern",
     pay: "$34/hr", type: "Internship", emp: "Full-Time", dates: ["May 17", "Aug 20"], long: "May 17, 2027 – August 20, 2027", mode: "Remote", city: "Remote", ago: "2 days ago", by: "January 21, 2027", isNew: true, coll: true, few: false, noexp: false, visa: true, rank: 2,
     must: ["javascript", "react", "git", "teamwork"], nice: ["python", "csmajor", "writing"],
     about: "Build features for a writing app used by small newsrooms.",
-    work: ["Ship one small feature in your first two weeks", "Fix bugs reported by customers", "Review code with your mentor"] },
+    work: ["Ship one small feature in your first two weeks", "Fix bugs reported by customers", "Review code with your mentor"],
+    years: ["Sophomore", "Junior"], majors: ["Computer Science"], lead: "Ship code that writers use every day", more: "You'll pair with a mentor, pick up real tickets and see your work go out to customers by week two.",
+    size: "10-50 employees", hq: "Remote", blurb: "Quillfern Software makes a writing and editing app for small newsrooms. Our whole team works remotely and meets in person twice a year." },
   { id: 6, co: "Dunemark Health", ind: "Healthcare", icon: "heart-pulse", color: "#a03050", title: "Patient Experience Data Intern",
     pay: "$23/hr", type: "Internship", emp: "Full-Time", dates: ["Jun 14", "Aug 20"], long: "June 14, 2027 – August 20, 2027", mode: "Hybrid", city: "Ann Arbor, MI", ago: "1 week ago", by: "February 12, 2027", isNew: false, coll: false, few: true, noexp: true, visa: false, rank: 5,
     must: ["excel", "writing", "stats", "presenting"], nice: ["tableau", "service", "r", "regression"],
     about: "Turn patient survey answers into changes that clinics can make.",
-    work: ["Summarize survey results for six clinics", "Find the two or three issues patients raise most", "Present what you found to clinic managers"] },
+    work: ["Summarize survey results for six clinics", "Find the two or three issues patients raise most", "Present what you found to clinic managers"],
+    years: ["Sophomore", "Junior", "Senior"], majors: [], lead: "Make clinic visits better for patients", more: "You'll read what patients actually say and help clinic managers decide what to fix first.",
+    size: "1,000-5,000 employees", hq: "Ann Arbor, MI", blurb: "Dunemark Health runs 22 clinics across southeast Michigan. We ask every patient how their visit went, and we act on what they tell us." },
   { id: 7, co: "City of Larkmoor", ind: "Government", icon: "building-2", color: "#33566b", title: "Transportation Planning Intern",
     pay: "$20/hr", type: "Internship", emp: "Part-Time", dates: ["May 10", "Aug 27"], long: "May 10, 2027 – August 27, 2027", mode: "Onsite", city: "Larkmoor, IL", ago: "2 weeks ago", by: "February 1, 2027", isNew: false, coll: false, few: true, noexp: true, visa: false, rank: 8,
     must: ["gis", "excel", "writing"], nice: ["python", "dataviz", "presenting"],
     about: "Help plan safer bus stops and bike lanes for a city of 60,000.",
-    work: ["Count and map bus stop use", "Compare crash data before and after road changes", "Write notes for public meetings"] },
+    work: ["Count and map bus stop use", "Compare crash data before and after road changes", "Write notes for public meetings"],
+    years: ["Junior", "Senior"], majors: [], lead: "Plan streets that work for everyone", more: "You'll split your time between the office and the field, and your counts will feed into next year's street plan.",
+    size: "250-1,000 employees", hq: "Larkmoor, IL", blurb: "The City of Larkmoor serves 60,000 residents. Our planning office works on transit, sidewalks, parks and bike lanes." },
   { id: 8, co: "Brindlebit Games", ind: "Gaming", icon: "gamepad-2", color: "#5b2a86", title: "Player Insights Intern",
     pay: "$30/hr", type: "Internship", emp: "Full-Time", dates: ["Jun 7", "Aug 27"], long: "June 7, 2027 – August 27, 2027", mode: "Remote", city: "Remote", ago: "4 days ago", by: "January 31, 2027", isNew: false, coll: false, few: false, noexp: false, visa: true, rank: 7,
     must: ["sql", "python", "abtest", "stats"], nice: ["pandas", "dataviz", "ml"],
     about: "Find out why players stay, and why they leave, in a cozy farming game.",
-    work: ["Measure how new players move through the first hour", "Help set up and read experiments", "Share weekly findings with designers"] },
+    work: ["Measure how new players move through the first hour", "Help set up and read experiments", "Share weekly findings with designers"],
+    years: ["Junior"], majors: ["Statistics", "Computer Science"], lead: "Figure out what keeps players coming back", more: "You'll own one question about player behavior from start to finish and present the answer to the studio.",
+    size: "50-100 employees", hq: "Remote", blurb: "Brindlebit Games is an independent studio making slow, friendly games. Our insights team is three people who like asking why." },
   { id: 9, co: "Sunfold Energy", ind: "Utilities", icon: "sun", color: "#b45309", title: "Machine Learning Research Intern",
     pay: "$42/hr", type: "Internship", emp: "Full-Time", dates: ["Jun 1", "Aug 31"], long: "June 1, 2027 – August 31, 2027", mode: "Hybrid", city: "Denver, CO", ago: "6 days ago", by: "January 15, 2027", isNew: false, coll: false, few: false, noexp: false, visa: true, rank: 9,
     must: ["ml", "python", "gradstudent", "git"], nice: ["stats", "regression", "writing"],
     about: "Research better ways to forecast rooftop solar output.",
-    work: ["Test forecasting models on historical weather", "Keep experiments organized and repeatable", "Write up results for the research group"] },
+    work: ["Test forecasting models on historical weather", "Keep experiments organized and repeatable", "Write up results for the research group"],
+    years: ["Masters", "Doctorate"], majors: [], lead: "Forecast tomorrow's sunshine", more: "You'll test new models against five years of rooftop data and write up what you learn.",
+    size: "250-1,000 employees", hq: "Denver, CO", blurb: "Sunfold Energy installs and manages rooftop solar for homes and schools. Our research group works on forecasting, storage and grid planning." },
   { id: 10, co: "Pine & Parcel", ind: "Transportation & Logistics", icon: "package", color: "#6b4a2b", title: "Operations Analyst",
     pay: "$62-70K/yr", type: "Job", emp: "Full-Time", dates: null, long: "Starts June 2027", mode: "Onsite", city: "Indianapolis, IN", ago: "3 weeks ago", by: "March 1, 2027", isNew: false, coll: false, few: false, noexp: true, visa: false, rank: 10,
     must: ["excel", "teamwork", "sql"], nice: ["dataviz", "tableau", "presenting"],
     about: "Keep a regional delivery network running on time.",
-    work: ["Track late deliveries and find the cause", "Update the daily route report", "Work with drivers and warehouse leads on fixes"] },
+    work: ["Track late deliveries and find the cause", "Update the daily route report", "Work with drivers and warehouse leads on fixes"],
+    years: ["Senior"], majors: [], lead: "Keep 4,000 packages a day moving", more: "You'll learn the network from the warehouse floor up before taking over the daily route report.",
+    size: "1,000-5,000 employees", hq: "Indianapolis, IN", blurb: "Pine & Parcel is a regional delivery company with nine warehouses. We promise two-day delivery and spend a lot of time making sure we keep it." },
   { id: 11, co: "Meridell Insurance", ind: "Insurance", icon: "umbrella", color: "#20557a", title: "Marketing and CRM Intern",
     pay: "$21/hr", type: "Internship", emp: "Part-Time", dates: ["Jun 7", "Aug 6"], long: "June 7, 2027 – August 6, 2027", mode: "Hybrid", city: "Chicago, IL", ago: "1 week ago", by: "February 8, 2027", isNew: false, coll: true, few: true, noexp: true, visa: false, rank: 11,
     must: ["crm", "writing", "teamwork"], nice: ["excel", "figma", "abtest"],
     about: "Support email campaigns for a company that insures small businesses.",
-    work: ["Draft and schedule customer emails", "Keep the contact list clean", "Report which subject lines worked"] },
+    work: ["Draft and schedule customer emails", "Keep the contact list clean", "Report which subject lines worked"],
+    years: ["Freshman", "Sophomore", "Junior"], majors: [], lead: "Learn marketing by running it", more: "You'll draft real campaigns, see the results the same week and try again with what you learned.",
+    size: "250-1,000 employees", hq: "Chicago, IL", blurb: "Meridell Insurance covers small businesses such as bakeries, barbers and bike shops. Our marketing team is small, so interns get real work early." },
 ];
+
+// Invented alumni. The page shows initials instead of photos.
+const ALUMNI = [
+  ["Maren Oyelaran", ""], ["Theo Castellan", "Data Analyst"], ["Noor Haddadin", ""], ["Wes Tamblyn", "Business Analyst"],
+  ["Ingrid Pazmore", "Research Assistant"], ["Caleb Osterwyk", ""], ["Priya Venkelton", "Product Analyst"], ["Elias Drumgold", ""],
+];
+const AVATARS = ["#b45309", "#034c51", "#5b2a86", "#1b3f7a", "#a03050", "#33566b", "#0d5c3f", "#6b4a2b"];
+const COLLECTIONS = {
+  "Internship": ["Career Center - Summer Internship Picks", "Reviewed by", "Lakeshore career advisors", "for clear pay, real projects and a named supervisor. New picks are added every other week."],
+  "On Campus": ["Career Center - On-Campus Jobs", "Part of the", "On-Campus Jobs program", "which keeps work close to class and caps hours during exam weeks."],
+};
 
 const SHORTCUTS = [
   { id: "noexp", label: "🌱 No experience required", test: j => j.noexp },
@@ -412,7 +489,7 @@ const levelName = { high: "Strong match", mid: "Partial match", low: "Low match"
    3. STATE. Kept in memory only, so a refresh starts the demo over.
    ===================================================================== */
 const noFilters = () => ({ q: "", city: "", minMatch: 0, study: false, coll: false, type: [], emp: [], mode: [], short: [] });
-const freshState = () => ({ tab: "search", sort: "match", filters: noFilters(), added: [], saved: [], hidden: [], selected: null, open: false });
+const freshState = () => ({ tab: "search", sort: "match", filters: noFilters(), added: [], saved: [], hidden: [], selected: null, open: false, more: false, following: [] });
 let state = freshState();
 let draft = null; // filters being edited in the drawer, before Apply
 
@@ -442,17 +519,20 @@ function visibleJobs(f = state.filters) {
    ===================================================================== */
 const ICONS = {
   "arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />",
-  "banknote": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />",
+  "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />",
+  "banknote": "<rect x=\"5.500\" y=\"4\" width=\"17\" height=\"12.500\" rx=\"1.500\"/><circle cx=\"14\" cy=\"10.250\" r=\"3\"/><path d=\"M1.500 8v9a3 3 0 0 0 3 3h14\"/>",
   "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />",
   "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />",
+  "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />",
   "building-2": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />",
-  "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />",
+  "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"4\"/><path d=\"M8 2.500V5M16 2.500V5M7 9h10\"/>",
   "check": "<path d=\"M20 6 9 17l-5-5\" />",
   "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
   "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />",
   "circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /> <path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /> <path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /> <path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /> <path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /> <path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /> <path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /> <path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />",
   "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />",
   "construction": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /> <path d=\"M17 14v7\" /> <path d=\"M7 14v7\" /> <path d=\"M17 3v3\" /> <path d=\"M7 3v3\" /> <path d=\"M10 14 2.3 6.3\" /> <path d=\"m14 6 7.7 7.7\" /> <path d=\"m8 6 8 8\" />",
+  "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />",
   "feather": "<path d=\"M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z\" /> <path d=\"M16 8 2 22\" /> <path d=\"M17.488 15H9\" />",
   "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" />",
   "gallery-vertical": "<path d=\"M3 2h18\" /> <rect width=\"18\" height=\"12\" x=\"3\" y=\"6\" rx=\"2\" /> <path d=\"M3 22h18\" />",
@@ -465,20 +545,27 @@ const ICONS = {
   "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />",
   "package": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />",
   "percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" /> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" /> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />",
-  "qr-code": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />",
+  "qr-code": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><path stroke-width=\"3\" stroke-linecap=\"butt\" d=\"M14 15.500h2.500M18.500 15.500H21M16 17.500h3M14 19.800h2.500M18.500 19.800H21\"/>",
   "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />",
+  "school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M18 4.933V21\" /> <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" /> <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" /> <path d=\"M6 4.933V21\" /> <circle cx=\"12\" cy=\"9\" r=\"2\" />",
   "scroll-text": "<path d=\"M15 12h-5\" /> <path d=\"M15 8h-5\" /> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />",
   "search": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />",
-  "sliders-horizontal": "<path d=\"M10 5H3\" /> <path d=\"M12 19H3\" /> <path d=\"M14 3v4\" /> <path d=\"M16 17v4\" /> <path d=\"M21 12h-9\" /> <path d=\"M21 19h-5\" /> <path d=\"M21 5h-7\" /> <path d=\"M8 10v4\" /> <path d=\"M8 12H3\" />",
-  "sparkle": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />",
+  "sliders-horizontal": "<path d=\"M2 7h4.500M11.500 7H22M2 17h10.500M17.500 17H22\"/><circle cx=\"9\" cy=\"7\" r=\"2.500\"/><circle cx=\"15\" cy=\"17\" r=\"2.500\"/>",
+  "sparkle": "<path fill=\"currentColor\" stroke=\"none\" d=\"M12 2.5Q14.09 9.91 21.5 12Q14.09 14.09 12 21.5Q9.91 14.09 2.5 12Q9.91 9.91 12 2.5Z\"/>",
   "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />",
   "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />",
   "tent-tree": "<circle cx=\"4\" cy=\"4\" r=\"2\" /> <path d=\"m14 5 3-3 3 3\" /> <path d=\"m14 10 3-3 3 3\" /> <path d=\"M17 14V2\" /> <path d=\"M17 14H7l-5 8h20Z\" /> <path d=\"M8 14v8\" /> <path d=\"m9 14 5 8\" />",
   "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />",
   "umbrella": "<path d=\"M12 13v7a2 2 0 0 0 4 0\" /> <path d=\"M12 2v2\" /> <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\" />",
   "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />",
-  "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />",
+  "users": "<circle cx=\"8.500\" cy=\"8\" r=\"4\"/><path d=\"M12.800 4.600a4 4 0 1 1 0 6.800M2 21c0-3.800 2.700-6.500 6.500-6.500S15 17.200 15 21M15.500 14.500c3.800 0 6.500 2.700 6.500 6.500\"/>",
   "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />",
+  "building": "<path d=\"M3 21V8.500L12 3v18M3 21h18V10h-9M6.500 11h2M6.500 14.500h2M6.500 18h2\"/>",
+  "ladder": "<path d=\"M9 1.500 3 22.500M20.500 1.500l-6 21M7.700 6h11.500M6 12h11.500M4.300 18h11.500\"/>",
+  "search-sparkle": "<path d=\"M13.500 3.600a8 8 0 1 0 4.900 7.400M16 17l5.500 5.500\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M18.5 0.7000000000000002Q19.336 3.664 22.3 4.5Q19.336 5.336 18.5 8.3Q17.664 5.336 14.7 4.5Q17.664 3.664 18.5 0.7000000000000002Z\"/>",
+  "document": "<rect x=\"4.500\" y=\"2\" width=\"15\" height=\"20\" rx=\"1.500\"/><path d=\"M7.500 6h9M7.500 9.500h9M7.500 13h4\"/>",
+  "file-sparkle": "<path d=\"M11.500 22H5.500A1.500 1.500 0 0 1 4 20.500v-17A1.500 1.500 0 0 1 5.500 2H14l5 5v6.500M7.500 11h8M7.500 14.500h8M7.500 18h4\"/><path fill=\"currentColor\" stroke=\"none\" d=\"M18 15Q18.88 18.12 22 19Q18.88 19.88 18 23Q17.12 19.88 14 19Q17.12 18.12 18 15Z\"/>",
+  "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M5 19 19 5\"/>",
 };
 const $ = id => document.getElementById(id);
 const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -488,9 +575,9 @@ const toggle = (list, item) => list.includes(item) ? list.filter(x => x !== item
 function renderNav() {
   const item = ([name, ic, extra = ""]) => `<button class="nav ${name === "Jobs" ? "on" : ""}" ${name === "Jobs" ? 'aria-current="page"' : `data-stub="${name}"`}>${icon(ic)}${name}${extra}</button>`;
   const groups = [
-    [["Home", "compass"], ["Jobs", "building-2"], ["Career center", "graduation-cap"], ["Jobs toolkit", "sparkle", '<span class="pill-beta">Beta</span>']],
+    [["Home", "compass"], ["Jobs", "building"], ["Career center", "graduation-cap"], ["Jobs toolkit", "sparkle", '<span class="pill-beta">Beta</span>']],
     [["Inbox", "mail-open", '<span class="count">4</span>'], ["Events", "calendar"], ["People", "users"], ["Employers", "id-card-lanyard"], ["Feed", "gallery-vertical"]],
-    [["AI Skills Studio", "construction", '<span class="dot"></span>'], ["Showcase", "rocket"]],
+    [["AI Skills Studio", "ladder", '<span class="dot"></span>'], ["Showcase", "rocket"]],
   ];
   $("rail").innerHTML = `<div class="mark">${icon("percent")}</div>` + groups.map(g => g.map(item).join("")).join("<hr>")
     + `<button class="btn getapp" data-stub="The app download">${icon("qr-code")}Get the app</button>`;
@@ -541,16 +628,75 @@ function renderMatch(job) {
       <span class="see"><span>${state.open ? "Hide" : "See why and raise it"}</span>${icon("chevron-down")}</span>
     </button>
     <div class="mbody" id="mbody" ${state.open ? "" : "hidden"}>
+      ${yearFits(job) ? "" : `<p class="flag"><b>Check this first:</b> the employer asks for ${job.years.join(" or ")}, and your profile says ${STUDENT.year}. The score covers skills, so it doesn't include this.</p>`}
       ${missing.length ? `<h3>Raise your match</h3><ul>${missing.map(row).join("")}</ul>` : ""}
       <h3>What you already have</h3><ul class="has">${met.map(row).join("")}</ul>
-      <button class="btn next" data-tailor>${icon("file-text")}Tailor resume for this job</button>
+      <button class="btn next" data-tailor>${icon("file-sparkle")}Tailor resume for this job</button>
       <p class="how">Required skills count three times as much as preferred ones. This compares your resume with the listing. It doesn't predict whether you'll be hired, and you can apply at any score. Only add skills you could talk about in an interview.</p>
     </div></div>`;
 }
 
+/* The lower half of the job page, rebuilt so the score is seen in context. */
+const listOf = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+
+function renderDescription(job) {
+  const pay = job.pay.replace("/hr", " per hour").replace("/yr", " per year");
+  const hours = job.emp === "Full-Time" ? "Full-Time (40 hrs/week)" : "Part-Time (10 to 20 hrs/week)";
+  const months = job.long.replace(/ \d+, \d{4}/g, "").replace(" – ", " through ").replace("Starts June 2027", "Starts June");
+  const skills = ids => listOf(ids.map(id => SKILLS[id].name));
+  return `<h2>Job description</h2><div class="desc">
+    <p><b>${job.title}, ${job.id === 4 ? "Winter" : "Summer"} 2027</b><br><button class="ulink" data-stub="The employer page">${job.co}</button> | ${job.city}<br>${months} | ${hours} | ${pay} | ${job.mode === "Onsite" ? "In-Person" : job.mode}</p>
+    <p><b>${job.lead}</b><br>${job.about} ${job.more}</p>
+    ${state.more ? `<div><b>What you'll do</b>${listOf(job.work)}</div><div><b>Required</b>${skills(job.must)}</div><div><b>Preferred</b>${skills(job.nice)}</div>` : "<p>...</p>"}
+    <button class="more" id="more" aria-expanded="${state.more}">${state.more ? "Less" : "More"} ${icon("chevron-down")}</button></div>`;
+}
+
+// Handshake's existing check: only the basics an employer fills in, compared with the profile.
+const yearFits = job => job.years.includes(STUDENT.year);
+const majorFits = job => !job.majors.length || job.majors.includes(STUDENT.major);
+function renderQualifications(job) {
+  const chip = (name, ok) => `<span class="qual ${ok ? "ok" : ""}">${icon(ok ? "check" : "ban")}${name}</span>`;
+  // One match is enough for a group, so the other options only show when nothing fits.
+  const chips = (wanted, mine) => wanted.includes(mine) ? chip(mine, true) : wanted.map(w => chip(w, false)).join("");
+  const fits = [yearFits(job), ...(job.majors.length ? [majorFits(job)] : [])];
+  const text = fits.every(Boolean) ? "You match all qualifications." : fits.some(Boolean) ? "You match some qualifications." : "You do not match any qualifications.";
+  return `<h2>What they're looking for</h2><div class="looking"><p>${text}</p>
+    <div class="chips">${chips(job.years, STUDENT.year)}${chips(job.majors, STUDENT.major)}</div>
+    <p>Matching is based on your profile.<br><button class="tlink" data-stub="Editing the profile">Update profile.</button></p></div>`;
+}
+
+function renderSchool(job) {
+  const [name, before, link, after] = COLLECTIONS[job.type];
+  return `<div class="row"><h2>What your school says</h2><button class="viewall" data-stub="The collections page"><u>View all collections</u>${icon("arrow-right")}</button></div>
+    <div class="school"><span class="case">${icon("briefcase")}</span><div><button class="name" data-stub="The collections page">${name}</button><p>${before} <button class="ulink" data-stub="The collections page">${link}</button> ${after}</p></div></div>`;
+}
+
+function renderEmployer(job) {
+  const on = state.following.includes(job.id);
+  return `<h2>About the employer</h2>
+    <div class="about">${logo(job)}<div><b>${job.co}</b>${job.ind}</div><button class="btn" data-follow="${job.id}" aria-pressed="${on}">${on ? "Following" : "Follow"}</button></div>
+    <div class="chips facts"><span class="qual">${icon("users")}${job.size}</span><span class="qual">${icon("map-pin")}${job.hq}</span>${job.coll ? `<span class="qual">${icon("school")}${COLLECTIONS[job.type][0]}</span>` : ""}</div>
+    <p class="blurb">${job.blurb}</p><button class="learn" data-stub="The employer page">Learn more about ${job.co}</button>`;
+}
+
+function renderAlumni(job) {
+  const people = [0, 1, 2, 3].map(n => (job.id * 3 + n) % ALUMNI.length);
+  return `<h2 class="alumhead">Alumni in similar roles</h2><ul class="alumni">${people.map(n => {
+    const [name, role] = ALUMNI[n];
+    return `<li><span class="face" style="background:${AVATARS[n]}" aria-hidden="true">${name.split(" ").map(w => w[0]).join("")}</span><div>${name}${role ? `<small>${role}</small>` : ""}</div><button class="btn" data-stub="Messaging" aria-label="Message ${name}">Message</button></li>`;
+  }).join("")}</ul>`;
+}
+
+// Save and Apply float in the corner once the buttons at the top scroll away.
+function placeFloat() {
+  const cta = document.querySelector(".cta"), top = $("detail").getBoundingClientRect().top;
+  $("float").hidden = !cta || !$("detail").offsetParent || cta.getBoundingClientRect().bottom > top;
+}
+
 function renderDetail(job) {
-  if (!job) { $("detail").innerHTML = `<div class="empty"><h3>No job selected</h3><p>Pick a job from the list to see your match.</p></div>`; return; }
-  const saved = state.saved.includes(job.id), names = ids => ids.map(id => `<li>${SKILLS[id].name}</li>`).join("");
+  if (!job) { $("float").innerHTML = ""; $("detail").innerHTML = `<div class="empty"><h3>No job selected</h3><p>Pick a job from the list to see your match.</p></div>`; return; }
+  const saved = state.saved.includes(job.id);
+  $("float").innerHTML = `<button class="btn save" data-save="${job.id}" aria-pressed="${saved}">${icon("bookmark")}${saved ? "Saved" : "Save"}</button><button class="btn dark" data-stub="Applying">Apply</button>`;
   $("detail").innerHTML = `<div class="job">
     <button class="back" id="back">${icon("arrow-left")}Back to jobs</button>
     <div class="emp">${logo(job)}<div><b>${job.co}</b>${job.ind}</div></div>
@@ -561,24 +707,27 @@ function renderDetail(job) {
       <button class="btn" data-save="${job.id}" aria-pressed="${saved}" style="padding:0 20px 0 16px;gap:14px">${icon("bookmark")}${saved ? "Saved" : "Save"}</button>
       <button class="btn" data-stub="Sharing">Share ${icon("chevron-down")}</button>
       <button class="btn dark" data-stub="Applying">Apply</button>
-      <button class="btn" data-tailor style="gap:7px;padding:0 15px 0 13px">${icon("file-text")}Tailor resume</button>
+      <button class="btn" data-tailor style="gap:7px;padding:0 15px 0 13px">${icon("file-sparkle")}Tailor resume</button>
+      <button class="dots" data-stub="The options menu" aria-label="More options">${icon("ellipsis")}</button>
     </div>
     <hr><h2>At a glance</h2>
     <ul class="glance">
       <li>${icon("banknote")}<div><u>${job.pay}</u></div></li>
       <li>${icon("map-pin")}<div><u>${job.mode}</u>${job.mode === "Remote" ? "" : ` · ${job.city}`}</div></li>
-      <li>${icon("building-2")}<div>${job.type}<small><u>${job.emp === "Full-Time" ? "Full-time" : "Part-time"}</u> · ${job.long}</small></div></li>
-      <li>${icon("scroll-text")}<div>US work authorization ${job.visa ? "not required" : "required"}</div></li>
+      <li>${icon("building")}<div>${job.type}<small><u>${job.emp === "Full-Time" ? "Full-time" : "Part-time"}</u> · ${job.long}</small></div></li>
+      <li>${icon("document")}<div>US work authorization ${job.visa ? "not required" : "required"}</div></li>
     </ul>
-    <hr><h2>Job description</h2>
-    <div class="desc"><p>${job.about}</p><h3>What you'll do</h3><ul>${job.work.map(w => `<li>${w}</li>`).join("")}</ul>
-      <h3>Required</h3><ul>${names(job.must)}</ul><h3>Preferred</h3><ul>${names(job.nice)}</ul></div></div>`;
+    <hr>${renderDescription(job)}
+    <hr>${renderQualifications(job)}
+    ${job.coll ? `<hr>${renderSchool(job)}` : ""}
+    <hr class="${job.coll ? "tall" : ""}">${renderEmployer(job)}
+    <hr>${renderAlumni(job)}</div>`;
 }
 
 function render() {
   const jobs = visibleJobs();
   if (!jobs.some(j => j.id === state.selected)) { state.selected = jobs.length ? jobs[0].id : null; $("detail").scrollTop = 0; $("main").classList.remove("show-detail"); }
-  renderControls(); renderList(jobs); renderDetail(jobs.find(j => j.id === state.selected));
+  renderControls(); renderList(jobs); renderDetail(jobs.find(j => j.id === state.selected)); placeFloat();
 }
 
 /* =====================================================================
@@ -684,24 +833,26 @@ document.addEventListener("click", e => {
   const d = t.dataset;
   if (d.menu) openMenu(t);
   else if (d.open) {
-    state.selected = +d.open; $("detail").scrollTop = 0; $("main").classList.add("show-detail"); render();
+    state.selected = +d.open; state.more = false; $("main").classList.add("show-detail"); render(); $("detail").scrollTop = 0; placeFloat();
     refocus(matchMedia("(max-width: 900px)").matches ? "#back" : `[data-open="${d.open}"]`);
   }
   else if (d.save) {
-    const where = t.closest("#list") ? "#list" : "#detail"; state.saved = toggle(state.saved, +d.save); render(); refocus(`${where} [data-save="${d.save}"]`);
+    const where = t.closest("#list") ? "#list" : t.closest("#float") ? "#float" : "#detail"; state.saved = toggle(state.saved, +d.save); render(); refocus(`${where} [data-save="${d.save}"]`);
   }
   else if (d.hide) { const id = +d.hide; state.hidden.push(id); render(); toast("Job hidden.", () => { state.hidden = state.hidden.filter(x => x !== id); state.selected = id; render(); }); }
   else if (d.add) changeSkill(d.add, true);
   else if (d.remove) changeSkill(d.remove, false);
   else if (d.sort) { state.sort = d.sort; closeMenu(true); render(); $("list").scrollTop = 0; }
   else if (d.short) { state.tab = "search"; state.filters.short = toggle(state.filters.short, d.short); render(); refocus(`[data-short="${d.short}"]`); }
+  else if (d.follow) { state.following = toggle(state.following, +d.follow); render(); refocus(`[data-follow="${d.follow}"]`); }
   else if (d.tab) { state.tab = d.tab; $("main").classList.remove("show-detail"); render(); }
   else if ("tailor" in d) openTailor(t);
   else if ("clear" in d) { state.filters = noFilters(); state.tab = "search"; render(); }
   else if (d.stub) toast(`${d.stub} isn't part of this prototype.`);
   else switch (t.id) {
     case "mbar": state.open = !state.open; render(); refocus("#mbar"); break;
-    case "back": $("main").classList.remove("show-detail"); refocus(`[data-open="${state.selected}"]`); break;
+    case "more": state.more = !state.more; render(); refocus("#more"); break;
+    case "back": $("main").classList.remove("show-detail"); placeFloat(); refocus(`[data-open="${state.selected}"]`); break;
     case "openFilters": openDrawer(); break;
     case "shade": draft ? closeDrawer() : closeTailor(); break;
     case "closeDrawer": closeDrawer(); break;
@@ -731,7 +882,8 @@ document.addEventListener("keydown", e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-addEventListener("resize", () => closeMenu());
+addEventListener("resize", () => { closeMenu(); placeFloat(); });
+$("detail").addEventListener("scroll", placeFloat, { passive: true });
 
 document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 renderNav();

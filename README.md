@@ -15,11 +15,13 @@ This is a student project with made-up data. It isn't an official Handshake prod
 
 **Try it:** open Data Analyst Intern (Tamarack Outfitters), click "See why and raise it", then click "I have this" next to SQL. Then click "Tailor resume for this job" to see SQL carried over.
 
-## How it fits with Tailor resume
+## How it fits with what Handshake already has
 
-Handshake already has a Tailor resume button. It compares a resume with one posting in a chat and helps rewrite it. That helps once a student has picked a job. Match score helps with the step before: deciding which jobs are worth opening.
+**"What they're looking for."** Lower on a job page, Handshake says whether your profile meets the basic qualifications an employer filled in, such as school year. You have to open the job and scroll to see it, and it's based on your profile, not your resume. Match score looks at skills on the resume and shows up in the list, before you open anything. My version keeps the Handshake section, and flags a school year mismatch in the match panel.
 
-The two connect here. The match panel has a "Tailor resume for this job" button, and the popup carries over what the score found: skills the student says they have but hasn't put on the resume, and skills still missing.
+**Tailor resume.** This compares a resume with one posting in a chat and helps rewrite it. That helps once a student has picked a job. Match score helps with the step before: deciding which jobs are worth opening.
+
+Match score and Tailor resume connect here. The match panel has a "Tailor resume for this job" button, and the popup carries over what the score found: skills the student says they have but hasn't put on the resume, and skills still missing.
 
 ## How to run it
 
@@ -50,9 +52,10 @@ I used a weighted score instead of machine learning because a student can see ex
 - Skills have already been pulled out of the resume and the listings. Here they're typed in by hand.
 - Required skills matter three times as much as preferred ones. That's a starting guess, not a tested value.
 - Students answer "I have this" honestly. A real version should ask where they used the skill.
+- School year is flagged but not scored, since it's a yes or no rule and not a skill.
 - Matching compares skill names only. It doesn't judge how strong someone is at each one.
 - Other parts of the page, such as Apply, are shown for context and don't work here. The Tailor resume popup is a mock that stops before the chat.
 
 ## Credits
 
-Font: Schibsted Grotesk (SIL Open Font License). Icons: Lucide (ISC License).
+Font: Schibsted Grotesk (SIL Open Font License). Icons: Lucide (ISC License), plus a few drawn for this page.
