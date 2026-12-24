@@ -4,7 +4,7 @@ A working prototype of one feature I'd like on the student side of Handshake: a 
 
 This is a student project with made-up data. It isn't an official Handshake product and it doesn't connect to Handshake.
 
-**Live link:** TODO
+**Live link:** https://schnowske.github.io/handshake-feature/
 
 ## What it does
 
