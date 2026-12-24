@@ -33,13 +33,17 @@ Required skills are worth 3 points and preferred skills are worth 1. The score i
 
 ## AI tools and my rules for working with an agent
 
-I used Claude to check whether the feature already existed, build the page from my idea and sketch, and test it.
+I used Claude as an advisor and a builder. The idea and first sketch were mine. Claude looked for problems with the idea, checked whether Handshake already had it, wrote the code and tested it.
 
-My rules: TODO
+My rules:
+
+- I start with my own idea, not by asking AI for one.
+- I have AI look for holes in the idea before anything gets built.
+- I review the live page against the real site and send back what doesn't match.
 
 ## One AI output I kept, changed or threw out
 
-TODO
+**Changed:** the lower half of the job page. The first version matched Handshake at the top, but once I scrolled down on the live page, the job description looked nothing like the real one. I took screenshots of each section on Handshake and had Claude rebuild it to match. The score only makes sense if it feels like part of the real page, so a page that fell apart halfway down wasn't good enough.
 
 ## One choice in the code
 
