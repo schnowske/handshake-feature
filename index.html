@@ -180,6 +180,24 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
 .toast { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--dark); color: #fff; border-radius: 10px; padding: 12px 18px; box-shadow: 0 8px 28px #0003; display: flex; gap: 16px; max-width: calc(100vw - 32px); width: max-content; }
 .toast button { font-weight: 600; text-decoration: underline; white-space: nowrap; }
 
+/* ---------- Tailor resume popup (existing feature, now fed by the match score) ---------- */
+.modal { position: fixed; z-index: 21; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 640px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow-y: auto; background: #fff; border-radius: 16px; padding: 28px 32px 32px; }
+.modal header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.modal header h2 { font-size: 23.5px; line-height: 32px; }
+.modal header button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; margin-right: -4px; }
+.modal .lab { font-size: 14.4px; margin: 18px 0 8px; }
+.pick { display: flex; gap: 12px; }
+.pick .btn { height: 48px; }
+.pick .file { flex: 1; min-width: 0; justify-content: space-between; padding: 0 16px; }
+.pick .file span { line-height: 18px; overflow: hidden; text-overflow: ellipsis; }
+.pick .file small { display: block; font-size: 12.3px; font-weight: 400; color: var(--muted); }
+.picked { display: flex; gap: 12px; background: #f5f5f5; border-radius: 12px; padding: 16px; }
+.picked b { font-weight: 550; display: block; line-height: 23px; }
+.carry { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; }
+.carry .req p { margin-top: 1px; }
+.wide { width: 100%; height: 48px !important; margin-top: 24px; font-size: 15.6px; }
+.next { margin-top: 14px; }
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1180px) { .results { width: 370px; } .searchrow .push { display: none; } }
 @media (max-width: 900px) {
@@ -196,6 +214,7 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
   .shortcuts { padding: 0 12px; }
   .job h2.title { font-size: 25px; line-height: 31px; }
   .mbar .see span { display: none; }
+  .modal { padding: 18px 16px 20px; } .pick { flex-wrap: wrap; } .pick .file { flex-basis: 100%; }
   .has { grid-template-columns: 1fr; }
   .req { flex-wrap: wrap; } .req div { flex-basis: 70%; } .req .add { margin-left: 29px; }
 }
@@ -241,6 +260,7 @@ input[type=radio]:checked { border: 6px solid var(--dark); }
 <div class="menu" id="menu" hidden></div>
 <div class="shade" id="shade" hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Filters" hidden></div>
+<div class="modal" id="tailor" role="dialog" aria-modal="true" aria-labelledby="tailorTitle" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
@@ -456,6 +476,7 @@ const ICONS = {
   "tent-tree": "<circle cx=\"4\" cy=\"4\" r=\"2\" /> <path d=\"m14 5 3-3 3 3\" /> <path d=\"m14 10 3-3 3 3\" /> <path d=\"M17 14V2\" /> <path d=\"M17 14H7l-5 8h20Z\" /> <path d=\"M8 14v8\" /> <path d=\"m9 14 5 8\" />",
   "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />",
   "umbrella": "<path d=\"M12 13v7a2 2 0 0 0 4 0\" /> <path d=\"M12 2v2\" /> <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\" />",
+  "upload": "<path d=\"M12 3v12\" /> <path d=\"m17 8-5-5-5 5\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />",
   "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />",
   "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />",
 };
@@ -522,6 +543,7 @@ function renderMatch(job) {
     <div class="mbody" id="mbody" ${state.open ? "" : "hidden"}>
       ${missing.length ? `<h3>Raise your match</h3><ul>${missing.map(row).join("")}</ul>` : ""}
       <h3>What you already have</h3><ul class="has">${met.map(row).join("")}</ul>
+      <button class="btn next" data-tailor>${icon("file-text")}Tailor resume for this job</button>
       <p class="how">Required skills count three times as much as preferred ones. This compares your resume with the listing. It doesn't predict whether you'll be hired, and you can apply at any score. Only add skills you could talk about in an interview.</p>
     </div></div>`;
 }
@@ -539,7 +561,7 @@ function renderDetail(job) {
       <button class="btn" data-save="${job.id}" aria-pressed="${saved}" style="padding:0 20px 0 16px;gap:14px">${icon("bookmark")}${saved ? "Saved" : "Save"}</button>
       <button class="btn" data-stub="Sharing">Share ${icon("chevron-down")}</button>
       <button class="btn dark" data-stub="Applying">Apply</button>
-      <button class="btn" data-stub="Tailor resume" style="gap:7px;padding:0 15px 0 13px">${icon("file-text")}Tailor resume</button>
+      <button class="btn" data-tailor style="gap:7px;padding:0 15px 0 13px">${icon("file-text")}Tailor resume</button>
     </div>
     <hr><h2>At a glance</h2>
     <ul class="glance">
@@ -560,9 +582,9 @@ function render() {
 }
 
 /* =====================================================================
-   5. MENUS, FILTER DRAWER, TOAST
+   5. MENUS, FILTER DRAWER, TAILOR POPUP, TOAST
    ===================================================================== */
-let toastTimer, undo = null, menuFor = null, drawerReturn = null;
+let toastTimer, undo = null, menuFor = null, drawerReturn = null, tailorReturn = "";
 function toast(message, undoFn) {
   undo = undoFn || null;
   $("toast").innerHTML = `<span>${message}</span>${undoFn ? '<button id="undo">Undo</button>' : ""}`;
@@ -613,6 +635,25 @@ function renderDrawer() {
   countDraft();
 }
 function countDraft() { const n = visibleJobs(draft).length; $("draftCount").textContent = `${n} result${n === 1 ? "" : "s"}`; }
+// Handshake's Tailor resume popup, plus one new section carried over from the match score.
+function openTailor(btn) {
+  const job = JOBS.find(j => j.id === state.selected), s = score(job);
+  const names = list => list.map(r => SKILLS[r.id].name).join(", ");
+  const toAdd = s.reqs.filter(r => state.added.includes(r.id)), missing = s.reqs.filter(r => !r.met && !SKILLS[r.id].fixed);
+  const line = (ic, cls, title, text) => `<div class="req">${icon(ic, cls)}<div><b>${title}</b><p>${text}</p></div></div>`;
+  tailorReturn = btn.closest("#mbody") ? "#mbody [data-tailor]" : ".cta [data-tailor]";
+  $("tailor").innerHTML = `<header><h2 id="tailorTitle">Tailor your resume</h2><button id="closeTailor" aria-label="Close">${icon("x")}</button></header>
+    <p class="lab">Resume</p>
+    <div class="pick"><button class="btn file" data-stub="Switching resumes"><span>jordan-ellis-resume.pdf<small>Uploaded December 1, 2026</small></span>${icon("chevron-down")}</button><button class="btn" data-stub="Uploading a resume">${icon("upload")}Upload new</button></div>
+    <p class="lab">Selected job</p>
+    <div class="picked">${logo(job)}<div><b>${job.co}</b><b>${job.title}</b>${job.pay} · ${job.emp === "Full-Time" ? "Full-time" : "Part-time"}</div></div>
+    <p class="lab">From your ${s.percent}% match</p>
+    <div class="carry">${toAdd.length ? line("circle-check", "ok", "Add to your resume", `${names(toAdd)}. You said you have ${toAdd.length === 1 ? "this" : "these"}, so show where you used ${toAdd.length === 1 ? "it" : "them"}.`) : ""}${missing.length ? line("circle-dashed", "no", "Still missing", `${names(missing)}. Leave out anything you haven't used.`) : ""}${toAdd.length || missing.length ? "" : line("circle-check", "ok", "Nothing to add", "Your resume already covers every skill you can add.")}</div>
+    <button class="btn dark wide" id="startTailor">Tailor my resume</button>`;
+  $("tailor").hidden = $("shade").hidden = false;
+  $("closeTailor").focus();
+}
+function closeTailor() { $("tailor").hidden = $("shade").hidden = true; refocus(tailorReturn); }
 function closeDrawer() { $("drawer").hidden = $("shade").hidden = true; draft = null; if (drawerReturn) drawerReturn.focus(); }
 
 /* =====================================================================
@@ -655,13 +696,17 @@ document.addEventListener("click", e => {
   else if (d.sort) { state.sort = d.sort; closeMenu(true); render(); $("list").scrollTop = 0; }
   else if (d.short) { state.tab = "search"; state.filters.short = toggle(state.filters.short, d.short); render(); refocus(`[data-short="${d.short}"]`); }
   else if (d.tab) { state.tab = d.tab; $("main").classList.remove("show-detail"); render(); }
+  else if ("tailor" in d) openTailor(t);
   else if ("clear" in d) { state.filters = noFilters(); state.tab = "search"; render(); }
   else if (d.stub) toast(`${d.stub} isn't part of this prototype.`);
   else switch (t.id) {
     case "mbar": state.open = !state.open; render(); refocus("#mbar"); break;
     case "back": $("main").classList.remove("show-detail"); refocus(`[data-open="${state.selected}"]`); break;
     case "openFilters": openDrawer(); break;
-    case "shade": case "closeDrawer": closeDrawer(); break;
+    case "shade": draft ? closeDrawer() : closeTailor(); break;
+    case "closeDrawer": closeDrawer(); break;
+    case "closeTailor": closeTailor(); break;
+    case "startTailor": closeTailor(); toast("In Handshake, this opens the resume chat. It isn't part of this prototype."); break;
     case "clearDraft": draft = { ...noFilters(), q: draft.q }; renderDrawer(); $("clearDraft").focus(); break;
     case "applyDraft": state.filters = draft; closeDrawer(); render(); $("list").scrollTop = 0; break;
     case "closeBanner": $("banner").hidden = true; break;
@@ -678,9 +723,10 @@ document.addEventListener("input", e => {
   else if (d.check) { state.tab = "search"; if (d.check === "coll") state.filters.coll = t.checked; else state.filters[d.check] = toggle(state.filters[d.check], t.value); render(); }
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { if (menuFor) closeMenu(true); else if (draft) closeDrawer(); }
-  if (e.key === "Tab" && draft) { // keep keyboard focus inside the open drawer
-    const items = [...$("drawer").querySelectorAll("button, input")], first = items[0], last = items[items.length - 1];
+  if (e.key === "Escape") { if (menuFor) closeMenu(true); else if (draft) closeDrawer(); else if (!$("tailor").hidden) closeTailor(); }
+  const dialog = draft ? $("drawer") : $("tailor");
+  if (e.key === "Tab" && !dialog.hidden) { // keep keyboard focus inside the open dialog
+    const items = [...dialog.querySelectorAll("button, input")], first = items[0], last = items[items.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }

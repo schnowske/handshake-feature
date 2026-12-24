@@ -13,7 +13,13 @@ This is a student project with made-up data. It isn't an official Handshake prod
 - Explains each score: what the resume covers, what's missing, and how many points each missing skill is worth
 - Updates every score and re-sorts the list when the student says "I have this"
 
-**Try it:** open Data Analyst Intern (Tamarack Outfitters), click "See why and raise it", then click "I have this" next to SQL.
+**Try it:** open Data Analyst Intern (Tamarack Outfitters), click "See why and raise it", then click "I have this" next to SQL. Then click "Tailor resume for this job" to see SQL carried over.
+
+## How it fits with Tailor resume
+
+Handshake already has a Tailor resume button. It compares a resume with one posting in a chat and helps rewrite it. That helps once a student has picked a job. Match score helps with the step before: deciding which jobs are worth opening.
+
+The two connect here. The match panel has a "Tailor resume for this job" button, and the popup carries over what the score found: skills the student says they have but hasn't put on the resume, and skills still missing.
 
 ## How to run it
 
@@ -45,7 +51,7 @@ I used a weighted score instead of machine learning because a student can see ex
 - Required skills matter three times as much as preferred ones. That's a starting guess, not a tested value.
 - Students answer "I have this" honestly. A real version should ask where they used the skill.
 - Matching compares skill names only. It doesn't judge how strong someone is at each one.
-- Other parts of the page, such as Apply and Tailor resume, are shown for context and don't work here.
+- Other parts of the page, such as Apply, are shown for context and don't work here. The Tailor resume popup is a mock that stops before the chat.
 
 ## Credits
 
